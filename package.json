@@ -1,0 +1,89 @@
+{
+    "name": "nest-api-template",
+    "version": "1.0.0",
+    "private": true,
+    "description": "Production-ready NestJS API template with Prisma and Docker",
+    "license": "UNLICENSED",
+    "scripts": {
+        "build": "nest build",
+        "clean": "rimraf dist",
+        "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\" \"prisma/**/*.ts\"",
+        "lint": "eslint \"{src,test,prisma}/**/*.ts\" --fix",
+        "start": "nest start",
+        "start:dev": "nest start --watch",
+        "start:debug": "nest start --debug --watch",
+        "start:prod": "node dist/main.js",
+        "test": "jest",
+        "test:watch": "jest --watch",
+        "test:cov": "jest --coverage",
+        "test:e2e": "jest --config ./test/jest-e2e.json",
+        "prisma:generate": "prisma generate",
+        "prisma:migrate": "prisma migrate dev",
+        "prisma:migrate:deploy": "prisma migrate deploy",
+        "prisma:studio": "prisma studio",
+        "prisma:seed": "ts-node --project tsconfig.json prisma/seed.ts",
+        "postinstall": "prisma generate"
+    },
+    "prisma": {
+        "seed": "ts-node --project tsconfig.json prisma/seed.ts"
+    },
+    "dependencies": {
+        "@nestjs/common": "^11.0.0",
+        "@nestjs/config": "^4.0.0",
+        "@nestjs/core": "^11.0.0",
+        "@nestjs/platform-express": "^11.0.0",
+        "@nestjs/swagger": "^11.0.0",
+        "@nestjs/terminus": "^11.0.0",
+        "@nestjs/throttler": "^6.3.0",
+        "@prisma/client": "^6.0.0",
+        "class-transformer": "^0.5.1",
+        "class-validator": "^0.14.1",
+        "compression": "^1.7.5",
+        "helmet": "^8.0.0",
+        "reflect-metadata": "^0.2.2",
+        "rxjs": "^7.8.1"
+    },
+    "devDependencies": {
+        "@nestjs/cli": "^11.0.0",
+        "@nestjs/schematics": "^11.0.0",
+        "@nestjs/testing": "^11.0.0",
+        "@types/compression": "^1.7.5",
+        "@types/express": "^5.0.0",
+        "@types/jest": "^29.5.14",
+        "@types/node": "^22.10.1",
+        "@types/supertest": "^6.0.3",
+        "@typescript-eslint/eslint-plugin": "^8.18.1",
+        "@typescript-eslint/parser": "^8.18.1",
+        "eslint": "^8.57.1",
+        "eslint-config-prettier": "^10.1.1",
+        "jest": "^29.7.0",
+        "prettier": "^3.4.2",
+        "prisma": "^6.0.0",
+        "rimraf": "^6.0.1",
+        "supertest": "^7.0.0",
+        "ts-jest": "^29.2.5",
+        "ts-node": "^10.9.2",
+        "tsconfig-paths": "^4.2.0",
+        "typescript": "^5.7.2"
+    },
+    "jest": {
+        "moduleFileExtensions": [
+            "js",
+            "json",
+            "ts"
+        ],
+        "rootDir": "src",
+        "testRegex": ".*\\.spec\\.ts$",
+        "transform": {
+            "^.+\\.(t|j)s$": "ts-jest"
+        },
+        "collectCoverageFrom": [
+            "**/*.(t|j)s"
+        ],
+        "coverageDirectory": "../coverage",
+        "testEnvironment": "node",
+        "moduleNameMapper": {
+            "^@/(.*)$": "<rootDir>/$1"
+        }
+    }
+}

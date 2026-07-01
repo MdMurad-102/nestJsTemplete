@@ -1,0 +1,21 @@
+# Never ship host build artifacts into the image — they bloat the build
+# context, slow COPY/export, and would overwrite the in-image install.
+node_modules
+dist
+coverage
+.git
+.gitignore
+
+# Local env & editor files
+.env
+.env.local
+*.log
+.DS_Store
+.vscode
+.idea
+
+# Docker / CI meta
+Dockerfile
+docker-compose.yml
+.dockerignore
+README.md
